@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.dispatch_feature import router as feature_router
+from app.correction_feature import router as correction_router
 from app.intake import router as intake_router
 from app.config import settings
 from app.routers import ROUTERS
@@ -36,9 +37,10 @@ def overview() -> dict[str, object]:
     return store.overview()
 
 
-# 资源路由含 /api/{module}，必须放在 health / overview 之后注册，
+# 资源路由含 /api/{module}，必须放在 health / overview 与专题路由之后注册，
 # 否则固定路径会被动态路径抢先匹配。
 app.include_router(feature_router)
+app.include_router(correction_router)
 app.include_router(intake_router)
 for module in ROUTERS:
     app.include_router(module.router)
